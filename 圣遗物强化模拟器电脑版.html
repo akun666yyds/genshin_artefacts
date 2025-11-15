@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原神圣遗物强化模拟器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .artifact-selector {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .artifact-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .artifact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .artifact-card.selected {
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            background: rgba(255, 215, 0, 0.15);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .artifact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            font-size: 40px;
+            margin: auto;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .artifact-info {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .level-display {
+            text-align: center;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .level-number {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .main-stat {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.3));
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .sub-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sub-stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+            transition: all 0.3s ease;
+        }
+
+        .sub-stat.upgraded {
+            border-left-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.15);
+            animation: upgradeAnimation 0.5s ease;
+        }
+
+        @keyframes upgradeAnimation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, rgba(0, 184, 148, 0.5), rgba(0, 160, 133, 0.5));
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, rgba(253, 203, 110, 0.5), rgba(225, 112, 85, 0.5));
+        }
+
+        .btn-info {
+            background: linear-gradient(45deg, rgba(116, 185, 255, 0.5), rgba(9, 132, 227, 0.5));
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .stats-info {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .stats-info h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+
+        /* 背包样式 */
+        .inventory-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 10px;
+            /* 固定高度 + 内部滚动 */
+            height: 400px;          /* 你想多高就设多高 */
+            overflow-y: auto;       /* 纵向滚动条 */
+            overflow-x: hidden;     /* 隐藏横向滚动条 */
+        }
+
+        .inventory-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+        }
+
+        .inventory-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .inventory-item.selected {
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            background: rgba(255, 215, 0, 0.15);
+        }
+
+        .inventory-item-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .inventory-item-info {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .inventory-item-level {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 215, 0, 0.3);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .inventory-empty {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 50px;
+            font-size: 1.2em;
+        }
+
+        .upgrade-result {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            z-index: 1000;
+            display: none;
+            animation: fadeInOut 2s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .artifact-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .sub-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .inventory-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎭 原神圣遗物强化模拟器</h1>
+    <div class="main-content" style="width:auto">
+      <div class="strengthen-section">
+        <div class="artifact-selector">
+          <div class="artifact-card" data-type="flower"><div class="artifact-icon">🌸</div><div>生之花</div></div>
+          <div class="artifact-card" data-type="plume"><div class="artifact-icon">🪶</div><div>死之羽</div></div>
+          <div class="artifact-card" data-type="sands"><div class="artifact-icon">⏳</div><div>时之沙</div></div>
+          <div class="artifact-card" data-type="goblet"><div class="artifact-icon">🍷</div><div>空之杯</div></div>
+          <div class="artifact-card" data-type="circlet"><div class="artifact-icon">👑</div><div>理之冠</div></div>
+        </div>
+
+        <div class="artifact-info" id="artifactInfo" style="display:none;">
+          <div class="level-display">等级: <span class="level-number" id="levelDisplay">0</span>/20</div>
+          <div class="main-stat" id="mainStat"></div>
+          <div class="sub-stats" id="subStats"></div>
+          <div class="controls">
+            <button class="btn btn-primary" onclick="confirmNewArtifact()">生成新圣遗物</button>
+            <button class="btn btn-success" onclick="upgradeArtifact()" id="upgradeBtn">强化 (+4)</button>
+            <button class="btn btn-info" onclick="addToInventory()">放入背包</button>
+            <button class="btn btn-warning" onclick="confirmReset()">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inventory-section">
+        <h2>🎒 圣遗物背包    
+          <span style="padding-right: auto;">
+            <button class="btn btn-info" onclick="exportBackpack()" style="padding:6px 12px;font-size:14px;">📥 导出</button>
+            <button class="btn btn-warning" onclick="importBackpack()" style="padding:6px 12px;font-size:14px;">📤 导入</button>
+          </span>
+        </h2> 
+        <div class="inventory-grid" id="inventoryGrid">
+          <div class="inventory-empty">背包为空，快去强化一些圣遗物吧！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="upgrade-result" id="upgradeResult"></div>
+
+  <script>
+    /* ========== 数据表：0-4-8-12-16-20 官方档位 ========== */
+    const mainStatGrowth = {
+      flat_hp: [717, 1349, 1981, 2613, 3245, 4780],
+      flat_atk: [47, 89, 131, 173, 215, 311],
+      elemental_mastery: [28, 52, 76, 100, 124, 187],
+      percent_hp: [7.0, 15.0, 23.0, 31.0, 39.0, 46.6],
+      percent_atk: [7.0, 15.0, 23.0, 31.0, 39.0, 46.6],
+      percent_def: [8.7, 18.7, 28.7, 38.7, 48.7, 58.3],
+      energy_recharge: [8.7, 18.7, 28.7, 38.7, 48.7, 51.8],
+      elemental_dmg: [7.0, 15.0, 23.0, 31.0, 39.0, 46.6],
+      physical_dmg: [8.7, 18.7, 28.7, 38.7, 48.7, 58.3],
+      healing_bonus: [5.4, 11.4, 17.4, 23.4, 29.4, 35.9],
+      crit_rate: [4.7, 9.7, 14.7, 19.7, 24.7, 31.1],
+      crit_dmg: [9.4, 19.4, 29.4, 39.4, 49.4, 62.2]
+    };
+
+    /* ========== Artifact 类 ========== */
+    class Artifact {
+      constructor(type) {
+        this.id = Date.now() + Math.random();
+        this.type = type;
+        this.level = 0;
+        this.mainStat = this.generateMainStat();
+        this.subStats = this.generateInitialSubStats();
+        this.initLevel = 0;
+        this.initMainStat = { ...this.mainStat };
+        this.initSubStats = this.subStats.map(s => ({ ...s }));
+      }
+
+      generateMainStat() {
+        const mainStats = {
+          flower: { name: "生命值", value: "HP+717", type: "flat_hp" },
+          plume: { name: "攻击力", value: "ATK+47", type: "flat_atk" },
+          sands: [
+            { name: "攻击力%", value: "ATK+7.0%", type: "percent_atk" },
+            { name: "防御力%", value: "DEF+8.7%", type: "percent_def" },
+            { name: "生命值%", value: "HP+7.0%", type: "percent_hp" },
+            { name: "元素充能效率", value: "ER+8.7%", type: "energy_recharge" },
+            { name: "元素精通", value: "EM+28", type: "elemental_mastery" }
+          ],
+          goblet: [
+            { name: "攻击力%", value: "ATK+7.0%", type: "percent_atk" },
+            { name: "防御力%", value: "DEF+8.7%", type: "percent_def" },
+            { name: "生命值%", value: "HP+7.0%", type: "percent_hp" },
+            { name: "物理伤害加成", value: "PHYS+8.7%", type: "physical_dmg" },
+            { name: "火元素伤害加成", value: "PYRO+7.0%", type: "elemental_dmg" },
+            { name: "水元素伤害加成", value: "HYDRO+7.0%", type: "elemental_dmg" },
+            { name: "冰元素伤害加成", value: "CRYO+7.0%", type: "elemental_dmg" },
+            { name: "雷元素伤害加成", value: "ELECTRO+7.0%", type: "elemental_dmg" },
+            { name: "风元素伤害加成", value: "ANEMO+7.0%", type: "elemental_dmg" },
+            { name: "岩元素伤害加成", value: "GEO+7.0%", type: "elemental_dmg" },
+            { name: "草元素伤害加成", value: "DENDRO+7.0%", type: "elemental_dmg" },
+            { name: "元素精通", value: "EM+28", type: "elemental_mastery" }
+          ],
+          circlet: [
+            { name: "攻击力%", value: "ATK+7.0%", type: "percent_atk" },
+            { name: "防御力%", value: "DEF+8.7%", type: "percent_def" },
+            { name: "生命值%", value: "HP+7.0%", type: "percent_hp" },
+            { name: "暴击率", value: "CRIT RATE+4.7%", type: "crit_rate" },
+            { name: "暴击伤害", value: "CRIT DMG+9.4%", type: "crit_dmg" },
+            { name: "治疗加成", value: "HEALING+5.4%", type: "healing_bonus" },
+            { name: "元素精通", value: "EM+28", type: "elemental_mastery" }
+          ]
+        };
+        const stats = mainStats[this.type];
+        return Array.isArray(stats) ? stats[Math.floor(Math.random() * stats.length)] : stats;
+      }
+
+      generateInitialSubStats() {
+        const pool = [
+          { name: "攻击力", value: "ATK+18", type: "flat_atk" },
+          { name: "攻击力%", value: "ATK+5.8%", type: "percent_atk" },
+          { name: "防御力", value: "DEF+23", type: "flat_def" },
+          { name: "防御力%", value: "DEF+7.3%", type: "percent_def" },
+          { name: "生命值", value: "HP+269", type: "flat_hp" },
+          { name: "生命值%", value: "HP+5.8%", type: "percent_hp" },
+          { name: "暴击率", value: "CRIT RATE+3.9%", type: "crit_rate" },
+          { name: "暴击伤害", value: "CRIT DMG+7.8%", type: "crit_dmg" },
+          { name: "元素充能效率", value: "ER+6.5%", type: "energy_recharge" },
+          { name: "元素精通", value: "EM+23", type: "elemental_mastery" }
+        ];
+        const available = pool.filter(s => s.type !== this.mainStat.type);
+        const count = Math.random() < 0.8 ? 3 : 4;
+        const selected = [];
+        const used = new Set();
+        for (let i = 0; i < count; i++) {
+          const pick = available.filter(s => !used.has(s.type));
+          if (pick.length === 0) break;
+          const s = pick[Math.floor(Math.random() * pick.length)];
+          selected.push({ ...s });
+          used.add(s.type);
+        }
+        return selected;
+      }
+
+      /* 升级：先+4，再读档，副词条强化返回索引供提示 */
+      upgrade() {
+        if (this.level >= 20) return { success: false, message: "已达最高等级" };
+        let msg = [];
+
+        /* ===== ① 先升等级 ===== */
+        this.level += 4;
+
+        /* ===== ② 再读档位（0→档0, 4→档1 ... 20→档5）===== */
+        const growth = mainStatGrowth[this.mainStat.type];
+        if (growth) {
+            const idx = this.level / 4;        // 0/4→-1？→ 修正为 0
+            const newVal = growth[idx];
+            this.mainStat.value = this.mainStat.value.replace(/[\d.]+/, newVal);
+            msg.push(`主词条成长至 ${formatStatDisplay(this.mainStat)}`);
+        }
+
+                /* ③ 副词条处理 */
+        /* ===== 副词条处理 ===== */
+        if (this.level % 4 === 0) {
+          // ① 初始3词条 → 第一次升级强制新增
+          if (this.subStats.length === 3 && this.level === 4) {
+            this.addNewSubStat();
+            const ns = this.subStats[this.subStats.length - 1];
+            msg.push(`新增副词条：${formatStatDisplay(ns)}`);
+          } else {
+            // 正常逻辑
+            if (this.subStats.length < 4 && Math.random() < 0.8) {
+              this.addNewSubStat();
+              const ns = this.subStats[this.subStats.length - 1];
+              msg.push(`新增副词条：${formatStatDisplay(ns)}`);
+            } else {
+              const idx = this.enhanceExistingSubStat();
+              if (idx >= 0) {
+                const es = this.subStats[idx];
+                msg.push(`强化副词条：${formatStatDisplay(es)}`);
+              }
+            }
+          }
+        }
+
+        return { success: true, message: msg.join(' | ') };
+      }
+
+      addNewSubStat() {
+        const pool = [
+          { name: "攻击力", value: "ATK+18", type: "flat_atk" },
+          { name: "攻击力%", value: "ATK+5.8%", type: "percent_atk" },
+          { name: "防御力", value: "DEF+23", type: "flat_def" },
+          { name: "防御力%", value: "DEF+7.3%", type: "percent_def" },
+          { name: "生命值", value: "HP+269", type: "flat_hp" },
+          { name: "生命值%", value: "HP+5.8%", type: "percent_hp" },
+          { name: "暴击率", value: "CRIT RATE+3.9%", type: "crit_rate" },
+          { name: "暴击伤害", value: "CRIT DMG+7.8%", type: "crit_dmg" },
+          { name: "元素充能效率", value: "ER+6.5%", type: "energy_recharge" },
+          { name: "元素精通", value: "EM+23", type: "elemental_mastery" }
+        ];
+        const existing = new Set(this.subStats.map(s => s.type));
+        const available = pool.filter(s => s.type !== this.mainStat.type && !existing.has(s.type));
+        if (available.length === 0) return;
+        const pick = available[Math.floor(Math.random() * available.length)];
+        this.subStats.push({ ...pick });
+      }
+
+      enhanceExistingSubStat() {
+        if (this.subStats.length === 0) return -1;
+        const idx = Math.floor(Math.random() * this.subStats.length);
+        const stat = this.subStats[idx];
+        const values = {
+          flat_atk: [16, 17, 18, 19], percent_atk: [4.1, 4.7, 5.3, 5.8],
+          flat_def: [19, 21, 23, 23], percent_def: [5.1, 5.8, 6.6, 7.3],
+          flat_hp: [209, 239, 269, 269], percent_hp: [4.1, 4.7, 5.3, 5.8],
+          crit_rate: [2.7, 3.1, 3.5, 3.9], crit_dmg: [5.4, 6.2, 7.0, 7.8],
+          energy_recharge: [4.5, 5.2, 5.8, 6.5], elemental_mastery: [16, 19, 21, 23]
+        };
+        const ups = values[stat.type];
+        if (!ups) return -1;
+        const current = parseFloat(stat.value.replace(/[^\d.]/g, ''));
+        const add = ups[Math.floor(Math.random() * ups.length)];
+        const newVal = (current + add).toFixed(1);
+        const isPercent = stat.value.includes('%');
+        const prefix = stat.value.split('+')[0];
+        stat.value = `${prefix}+${newVal}${isPercent ? '%' : ''}`;
+        return idx;
+      }
+    }
+
+    /* ---------- 全局变量 ---------- */
+    let currentArtifact = null;
+    let selectedType = null;
+    const inventory = [];
+
+    /* ---------- 初始化 ---------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.artifact-card').forEach(card => {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.artifact-card').forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          selectedType = this.dataset.type;
+          confirmNewArtifact();
+        });
+      });
+      updateInventoryDisplay();
+    });
+
+    /* ---------- 业务函数 ---------- */
+    function confirmNewArtifact() {
+      if (!selectedType) return alert('请先选择一个圣遗物部位！');
+      currentArtifact = new Artifact(selectedType);
+      updateDisplay();
+      document.getElementById('artifactInfo').style.display = 'block';
+      showUpgradeResult('已生成新圣遗物！');
+    }
+
+    function confirmReset() {
+      if (!currentArtifact) return;
+      if (!confirm('将当前圣遗物重置为初始状态（等级0、初始词条），是否继续？')) return;
+      // 深拷贝还原快照
+      currentArtifact.level = 0;
+      currentArtifact.mainStat = { ...currentArtifact.initMainStat };
+      currentArtifact.subStats = currentArtifact.initSubStats.map(s => ({ ...s }));
+      updateDisplay();
+      showUpgradeResult('已重置为初始状态！');
+    }
+
+    function upgradeArtifact() {
+      if (!currentArtifact) return alert('请先生成一个圣遗物！');
+      const res = currentArtifact.upgrade();
+      if (res.success) {
+        updateDisplay();
+        showUpgradeResult(res.message);
+      } else {
+        alert(res.message);
+      }
+    }
+
+    function exportBackpack() {
+      if (inventory.length === 0) return alert('背包为空，无需导出！');
+      const data = JSON.stringify(inventory, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '原神背包_' + new Date().toLocaleString().replace(/[/:]/g, '-') + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showUpgradeResult('背包已导出！');
+    }
+
+    function importBackpack() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = evt => {
+          try {
+            const data = JSON.parse(evt.target.result);
+            if (!Array.isArray(data)) throw new Error('格式错误');
+            if (!confirm('导入将覆盖当前背包，是否继续？')) return;
+            inventory.length = 0;
+            inventory.push(...data);
+            updateInventoryDisplay();
+            showUpgradeResult('背包导入成功！');
+          } catch (err) {
+            alert('导入失败：文件格式错误');
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    function addToInventory() {
+    if (!currentArtifact) return;
+
+    // ✅ 保存初始快照
+    const itemData = {
+        id: currentArtifact.id,
+        type: currentArtifact.type,
+        level: currentArtifact.level,
+        mainStat: { ...currentArtifact.mainStat },
+        subStats: currentArtifact.subStats.map(s => ({ ...s })),
+        initMainStat: { ...currentArtifact.initMainStat },
+        initSubStats: currentArtifact.initSubStats.map(s => ({ ...s }))
+    };
+
+    const idx = inventory.findIndex(item => item.id === currentArtifact.id);
+    idx >= 0 ? (inventory[idx] = itemData) : inventory.push(itemData);
+
+    updateInventoryDisplay();
+    showUpgradeResult('圣遗物已放入背包！');
+    }
+
+    function selectFromInventory(index) {
+        const src = inventory[index];
+
+        // ✅ 重新 new（保证原型链完整）
+        currentArtifact = new Artifact(src.type);
+        currentArtifact.id = src.id;
+        currentArtifact.level = src.level;
+        currentArtifact.mainStat = { ...src.mainStat };
+        currentArtifact.subStats = src.subStats.map(s => ({ ...s }));
+
+        // ✅ 还原初始快照（关键！）
+        currentArtifact.initMainStat = { ...src.initMainStat };
+        currentArtifact.initSubStats = src.initSubStats.map(s => ({ ...s }));
+
+        selectedType = src.type;
+        document.querySelectorAll('.artifact-card').forEach(c => c.classList.remove('selected'));
+        document.querySelector(`[data-type="${selectedType}"]`).classList.add('selected');
+
+        updateDisplay();
+        document.getElementById('artifactInfo').style.display = 'block';
+        document.querySelector('.strengthen-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteFromInventory(index) {
+      inventory.splice(index, 1);
+      updateInventoryDisplay();
+      showUpgradeResult('圣遗物已删除！');
+    }
+
+    /* ---------- 工具函数 ---------- */
+    function formatStatDisplay(stat) {
+      if (!stat) return '';
+      const name = stat.name.replace('%', '');
+      const numMatch = stat.value.match(/[\d.]+/);
+      if (!numMatch) return `${name}: +0`;
+      const num = parseFloat(numMatch[0]);
+      const isPercent = stat.value.includes('%');
+      const formatted = isPercent ? num.toFixed(1) : Math.round(num).toString();
+      return `${name}: +${formatted}${isPercent ? '%' : ''}`;
+    }
+
+    function updateDisplay() {
+    if (!currentArtifact) return;
+    const subStatsContainer = document.getElementById('subStats');
+
+    document.getElementById('levelDisplay').textContent = currentArtifact.level;
+    document.getElementById('mainStat').innerHTML = `<strong>主词条:</strong> ${formatStatDisplay(currentArtifact.mainStat)}`;
+
+    subStatsContainer.innerHTML = '';
+    currentArtifact.subStats.forEach(stat => {
+        const div = document.createElement('div');
+        div.className = 'sub-stat';
+        div.innerHTML = formatStatDisplay(stat);
+        subStatsContainer.appendChild(div);
+    });
+
+    const btn = document.getElementById('upgradeBtn');
+    if (currentArtifact.level >= 20) {
+        btn.textContent = '已达最高等级';
+        btn.disabled = true;
+        btn.style.opacity = 0.6;
+        btn.style.cursor = 'not-allowed';
+    } else {
+        btn.textContent = `强化 (+${Math.min(4, 20 - currentArtifact.level)})`;
+        btn.disabled = false;
+        btn.style.opacity = 1;
+        btn.style.cursor = 'pointer';
+    }
+    }
+
+    function updateInventoryDisplay() {
+      const grid = document.getElementById('inventoryGrid');
+      if (inventory.length === 0) {
+        grid.innerHTML = '<div class="inventory-empty">背包为空，快去强化一些圣遗物吧！</div>';
+        return;
+      }
+      grid.innerHTML = '';
+      const iconMap = { flower: '🌸', plume: '🪶', sands: '⏳', goblet: '🍷', circlet: '👑' };
+      const nameMap = { flower: '生之花', plume: '死之羽', sands: '时之沙', goblet: '空之杯', circlet: '理之冠' };
+      inventory.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'inventory-item';
+        div.onclick = () => selectFromInventory(idx);
+        const subHtml = item.subStats.map(s => formatStatDisplay(s)).join('<br>');
+        div.innerHTML = `
+          <div class="inventory-item-level">${item.level}</div>
+          <div class="inventory-item-icon">${iconMap[item.type]}</div>
+          <div class="inventory-item-info" style="font-size:16px;line-height:1.6;">
+            <strong style="font-size:18px">${nameMap[item.type]}</strong><br>
+            <small style="font-size:16px">${formatStatDisplay(item.mainStat)}</small><br>
+            <small style="color:#ccc;font-size:15px">${subHtml}</small>
+          </div>
+          <button onclick="deleteFromInventory(${idx});event.stopPropagation();" style="margin-top:8px;padding:4px 8px;font-size:12px;background:#ff4d4f;color:white;border:none;border-radius:4px;cursor:pointer;">删除</button>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function showUpgradeResult(message) {
+      const div = document.getElementById('upgradeResult');
+      div.textContent = message;
+      div.style.display = 'block';
+      setTimeout(() => div.style.display = 'none', 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+[
+  {
+    "id": 1763182278231.5413,
+    "type": "goblet",
+    "level": 20,
+    "mainStat": {
+      "name": "岩元素伤害加成",
+      "value": "GEO+46.6%",
+      "type": "elemental_dmg"
+    },
+    "subStats": [
+      {
+        "name": "攻击力",
+        "value": "ATK+35.0",
+        "type": "flat_atk"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+11.1%",
+        "type": "percent_atk"
+      },
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+6.6%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "暴击伤害",
+        "value": "CRIT DMG+14.0%",
+        "type": "crit_dmg"
+      }
+    ],
+    "initMainStat": {
+      "name": "岩元素伤害加成",
+      "value": "GEO+7.0%",
+      "type": "elemental_dmg"
+    },
+    "initSubStats": [
+      {
+        "name": "攻击力",
+        "value": "ATK+18",
+        "type": "flat_atk"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+5.8%",
+        "type": "percent_atk"
+      },
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+3.9%",
+        "type": "crit_rate"
+      }
+    ]
+  },
+  {
+    "id": 1763183572797.4153,
+    "type": "sands",
+    "level": 20,
+    "mainStat": {
+      "name": "防御力%",
+      "value": "DEF+58.3%",
+      "type": "percent_def"
+    },
+    "subStats": [
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+10.1%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "生命值",
+        "value": "HP+508.0",
+        "type": "flat_hp"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+11.1%",
+        "type": "percent_atk"
+      },
+      {
+        "name": "暴击伤害",
+        "value": "CRIT DMG+7.8%",
+        "type": "crit_dmg"
+      }
+    ],
+    "initMainStat": {
+      "name": "防御力%",
+      "value": "DEF+8.7%",
+      "type": "percent_def"
+    },
+    "initSubStats": [
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+3.9%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "生命值",
+        "value": "HP+269",
+        "type": "flat_hp"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+5.8%",
+        "type": "percent_atk"
+      }
+    ]
+  },
+  {
+    "id": 1763183617047.4937,
+    "type": "circlet",
+    "level": 20,
+    "mainStat": {
+      "name": "暴击伤害",
+      "value": "CRIT DMG+62.2%",
+      "type": "crit_dmg"
+    },
+    "subStats": [
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+10.1%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "攻击力",
+        "value": "ATK+18",
+        "type": "flat_atk"
+      },
+      {
+        "name": "元素精通",
+        "value": "EM+67.0",
+        "type": "elemental_mastery"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+11.1%",
+        "type": "percent_atk"
+      }
+    ],
+    "initMainStat": {
+      "name": "暴击伤害",
+      "value": "CRIT DMG+9.4%",
+      "type": "crit_dmg"
+    },
+    "initSubStats": [
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+3.9%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "攻击力",
+        "value": "ATK+18",
+        "type": "flat_atk"
+      },
+      {
+        "name": "元素精通",
+        "value": "EM+23",
+        "type": "elemental_mastery"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+5.8%",
+        "type": "percent_atk"
+      }
+    ]
+  },
+  {
+    "id": 1763183624467.3044,
+    "type": "plume",
+    "level": 20,
+    "mainStat": {
+      "name": "攻击力",
+      "value": "ATK+311",
+      "type": "flat_atk"
+    },
+    "subStats": [
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+14.0%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "元素充能效率",
+        "value": "ER+6.5%",
+        "type": "energy_recharge"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+5.8%",
+        "type": "percent_atk"
+      },
+      {
+        "name": "暴击伤害",
+        "value": "CRIT DMG+21.0%",
+        "type": "crit_dmg"
+      }
+    ],
+    "initMainStat": {
+      "name": "攻击力",
+      "value": "ATK+47",
+      "type": "flat_atk"
+    },
+    "initSubStats": [
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+3.9%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "元素充能效率",
+        "value": "ER+6.5%",
+        "type": "energy_recharge"
+      },
+      {
+        "name": "攻击力%",
+        "value": "ATK+5.8%",
+        "type": "percent_atk"
+      },
+      {
+        "name": "暴击伤害",
+        "value": "CRIT DMG+7.8%",
+        "type": "crit_dmg"
+      }
+    ]
+  },
+  {
+    "id": 1763183666846.7458,
+    "type": "flower",
+    "level": 20,
+    "mainStat": {
+      "name": "生命值",
+      "value": "HP+4780",
+      "type": "flat_hp"
+    },
+    "subStats": [
+      {
+        "name": "防御力",
+        "value": "DEF+23",
+        "type": "flat_def"
+      },
+      {
+        "name": "暴击伤害",
+        "value": "CRIT DMG+27.2%",
+        "type": "crit_dmg"
+      },
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+3.9%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "生命值%",
+        "value": "HP+14.6%",
+        "type": "percent_hp"
+      }
+    ],
+    "initMainStat": {
+      "name": "生命值",
+      "value": "HP+717",
+      "type": "flat_hp"
+    },
+    "initSubStats": [
+      {
+        "name": "防御力",
+        "value": "DEF+23",
+        "type": "flat_def"
+      },
+      {
+        "name": "暴击伤害",
+        "value": "CRIT DMG+7.8%",
+        "type": "crit_dmg"
+      },
+      {
+        "name": "暴击率",
+        "value": "CRIT RATE+3.9%",
+        "type": "crit_rate"
+      },
+      {
+        "name": "生命值%",
+        "value": "HP+5.8%",
+        "type": "percent_hp"
+      }
+    ]
+  }
+]
